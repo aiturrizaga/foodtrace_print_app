@@ -26,13 +26,9 @@ class _TestPrintCardState extends ConsumerState<TestPrintCard> {
     'empresa': 'EMPRESA ALIMENTOS S.A.C.',
     'lote': 'LOT-2026-0000000007',
     'produccion': '22/04/2026',
-    'produccion_iso': '2026-04-22',
     'producto': 'Pure de camote - Bolsa x5 porciones',
-    'producto_nombre': 'Pure de camote',
-    'producto_presentacion': 'Bolsa x5 porciones',
-    'cantidad': '5',
-    'peso': '5',
     'operador': 'Demo Pruebas Sistemas',
+    'qr': '1|LOT-2026-0000000007|1|Pure de camote|Bolsa x5 porciones|5|2026-04-22',
   };
 
   @override

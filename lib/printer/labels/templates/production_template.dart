@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart' show FontWeight;
 
+import '../../../core/errors/failures.dart';
 import '../base.dart';
 import '../builders/label_canvas.dart';
 import '../builders/styles/alignment.dart';
@@ -10,10 +11,10 @@ import '../builders/styles/text_style.dart';
 ///
 /// Layout: centered uppercase header, separator, four fields (LOTE,
 /// PRODUCCION, PRODUCTO, OPERADOR) with QR code positioned at the right.
+///
+/// The QR encodes the `qr` field exactly as received: its content is built
+/// by the backend, so changing the QR format never requires changing this app.
 class ProductionTemplate implements BaseTemplate {
-  static const _qrFormat =
-      '{lote}|{cantidad}|{producto_nombre}|{producto_presentacion}|{peso}|{produccion_iso}';
-
   @override
   String get displayName => 'Producción';
 
@@ -52,17 +53,18 @@ class ProductionTemplate implements BaseTemplate {
           valueStyle: LabelTextStyle(weight: FontWeight.bold),
         )
         .qr(
-          value: _buildQrValue(data),
+          value: _requireQrValue(data),
           position: QrPosition.right,
           sizeRatio: 0.30,
         )
         .render();
   }
 
-  String _buildQrValue(Map<String, String> data) {
-    return _qrFormat.replaceAllMapped(
-      RegExp(r'\{(\w+)\}'),
-      (m) => data[m.group(1)] ?? '',
-    );
+  String _requireQrValue(Map<String, String> data) {
+    final value = data['qr']?.trim() ?? '';
+    if (value.isEmpty) {
+      throw const TemplateFailure('Missing "qr" field for the production label.');
+    }
+    return value;
   }
 }
